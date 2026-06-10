@@ -1,0 +1,561 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --ink: #0a0a0a;
+  --ink-secondary: #555555;
+  --ink-tertiary: #999999;
+  --line: #e5e5e5;
+  --line-strong: #0a0a0a;
+  --radius: 10px;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+  --t: 150ms ease;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Card ---------- */
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 28px 0;
+}
+
+/* ---------- Header ---------- */
+.title {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+/* ---------- Output ---------- */
+.password-well {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  min-height: 64px;
+  transition: border-color var(--t);
+}
+
+.password-well:hover {
+  border-color: var(--ink-tertiary);
+}
+
+.password-well:focus-within {
+  border-color: var(--ink);
+}
+
+.password-text {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  word-break: break-all;
+  line-height: 1.35;
+}
+
+.password-text {
+  outline: none;
+  caret-color: var(--ink);
+  cursor: text;
+}
+
+.password-text:empty::before {
+  content: attr(data-placeholder);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-tertiary);
+}
+
+.password-text .ch-digit {
+  color: var(--ink-secondary);
+}
+
+.password-text .ch-symbol {
+  color: var(--ink-tertiary);
+}
+
+/* Icon button (copy) */
+.icon-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--ink-secondary);
+  transition: background var(--t), color var(--t);
+}
+
+.icon-btn:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.icon-btn .icon-check {
+  display: none;
+}
+
+.icon-btn.is-copied .icon-copy {
+  display: none;
+}
+
+.icon-btn.is-copied .icon-check {
+  display: block;
+}
+
+.copied-note {
+  min-height: 18px;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  text-align: right;
+}
+
+/* Strength meter */
+.strength {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.strength-segments {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+}
+
+.segment {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+  transition: background var(--t);
+}
+
+.segment.is-filled {
+  background: var(--ink);
+}
+
+.strength-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  min-width: 52px;
+  text-align: right;
+}
+
+/* ---------- Fields ---------- */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.field-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+}
+
+.mono-value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 2ch;
+  text-align: center;
+}
+
+/* ---------- Segmented control ---------- */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.segment-btn {
+  padding: 8px 0;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: background var(--t), color var(--t);
+}
+
+.segment-btn:hover {
+  color: var(--ink);
+}
+
+.segment-btn.is-active {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* ---------- Range slider ---------- */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Track: filled portion drawn via JS-updated --fill custom property */
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(
+    to right,
+    var(--ink) 0%,
+    var(--ink) var(--fill, 25%),
+    var(--line) var(--fill, 25%),
+    var(--line) 100%
+  );
+}
+
+input[type="range"]::-moz-range-track {
+  height: 2px;
+  border-radius: 1px;
+  background: var(--line);
+}
+
+input[type="range"]::-moz-range-progress {
+  height: 2px;
+  border-radius: 1px;
+  background: var(--ink);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  transition: transform var(--t);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  transition: transform var(--t);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* ---------- Checkboxes ---------- */
+.checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  margin: 0 -10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background var(--t);
+  user-select: none;
+}
+
+.check-row:hover {
+  background: var(--bg);
+}
+
+.check-row input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.check-box {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--ink-tertiary);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--surface);
+  transition: background var(--t), border-color var(--t);
+}
+
+.check-box svg {
+  opacity: 0;
+  transition: opacity var(--t);
+}
+
+.check-row input:checked + .check-box {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.check-row input:checked + .check-box svg {
+  opacity: 1;
+}
+
+.check-row input:focus-visible + .check-box {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.check-label {
+  font-size: 14px;
+}
+
+.hint {
+  color: var(--ink-tertiary);
+  font-size: 12px;
+  margin-left: 2px;
+}
+
+.error {
+  font-size: 12px;
+  color: var(--ink);
+  border-left: 2px solid var(--ink);
+  padding-left: 8px;
+}
+
+/* ---------- Stepper ---------- */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.stepper-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ink-secondary);
+  transition: background var(--t), color var(--t);
+}
+
+.stepper-btn:hover:not(:disabled) {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.stepper-btn:disabled {
+  color: var(--line);
+  cursor: default;
+}
+
+.stepper .mono-value {
+  min-width: 3ch;
+}
+
+/* ---------- Generate button ---------- */
+.generate-btn {
+  width: 100%;
+  height: 48px;
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: background var(--t), transform var(--t);
+}
+
+.generate-btn:hover {
+  background: #262626;
+}
+
+.generate-btn:active {
+  transform: scale(0.99);
+}
+
+/* ---------- Password list ---------- */
+.password-list-wrap .field-row {
+  margin-bottom: 12px;
+}
+
+.text-btn {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: 4px;
+  transition: color var(--t);
+}
+
+.text-btn:hover {
+  color: var(--ink);
+}
+
+.password-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.password-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.password-list li:last-child {
+  border-bottom: none;
+}
+
+.password-list .pw {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  word-break: break-all;
+}
+
+.password-list .icon-btn {
+  width: 30px;
+  height: 30px;
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  body {
+    align-items: flex-start;
+    padding-top: 40px;
+  }
+
+  .card {
+    padding: 24px 20px;
+  }
+
+  .checks {
+    grid-template-columns: 1fr;
+  }
+
+  .password-text {
+    font-size: 18px;
+  }
+}
